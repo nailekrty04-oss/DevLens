@@ -1,0 +1,155 @@
+/* GENEL AYARLAR VE DEĞİŞKENLER */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: #F9FAFB;
+    color: #111827;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+:root {
+    --primary: #4F46E5;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --muted: #6B7280;
+    --card-bg: #FFFFFF;
+    --border-color: #E5E7EB;
+    --radius: 0.75rem; /* 12px */
+}
+.container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.brand img { width: 40px; height: 40px; }
+.brand h1 { font-size: 1.5rem; font-weight: 700; color: #1F2937; }
+.nav { display: flex; gap: 1.5rem; }
+.nav a { text-decoration: none; color: var(--muted); font-weight: 500; transition: color 0.2s; }
+.nav a:hover { color: var(--primary); }
+
+/* ORTAK KART YAPISI */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* 1. ANA KARAR KARTI */
+.verdict-card { margin-bottom: 1.5rem; }
+.verdict-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.verdict-header p { color: var(--muted); font-weight: 500; }
+.verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+blockquote {
+    font-size: 1.125rem;
+    font-style: italic;
+    color: #374151;
+    border-left: 4px solid var(--border-color);
+    padding-left: 1rem;
+    margin: 0;
+}
+.verdict-dogru { background-color: #ECFDF5; color: #065F46; }
+.verdict-yanlis { background-color: #FEF2F2; color: #991B1B; }
+.verdict-supheli { background-color: #FFFBEB; color: #92400E; }
+.verdict-hata { background-color: #F3F4F6; color: var(--muted); }
+
+/* 2. GÖSTERGE PANELİ */
+.dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+.dashboard-card { background-color: var(--card-bg); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--border-color); }
+.dashboard-card h5 { color: var(--muted); font-weight: 500; margin-bottom: 0.75rem; }
+.dashboard-content { display: flex; align-items: center; gap: 0.75rem; }
+.dashboard-content p { font-size: 1.125rem; font-weight: 600; color: #1F2937; }
+.dashboard-content svg { width: 1.75rem; height: 1.75rem; }
+.score-text { font-size: 1.5rem !important; }
+.accuracy-bar-background { background-color: #F3F4F6; border-radius: 999px; height: 8px; overflow: hidden; margin-top: 0.5rem;}
+.accuracy-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--danger), var(--warning), var(--success)); transition: width 0.7s ease-out; }
+
+/* YENİ EKLENEN ÖZET STİLİ */
+.verdict-summary {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    line-height: 1.5;
+}
+
+/* 3. DETAYLI ANALİZ VE KAYNAKLAR */
+.details-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.analysis-card h3, .sources-section h3 { margin-bottom: 1rem; }
+.analysis-card p { color: #374151; }
+.btn {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    transition: background-color 0.2s;
+}
+.btn:hover { background-color: #4338CA; }
+
+.sources-container { display: flex; flex-direction: column; gap: 1rem; }
+.source-card-new { display: flex; align-items: center; gap: 1rem; background-color: #F9FAFB; padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border-color); transition: box-shadow 0.2s, border-color 0.2s; }
+.source-card-new:hover { border-color: #D1D5DB; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.source-info { flex-grow: 1; }
+.source-info h4 { font-weight: 600; margin-bottom: 0.25rem; }
+.source-info h4 a { text-decoration: none; color: inherit; }
+.source-info p { font-size: 0.875rem; color: var(--muted); }
+.source-score-circle { --size: 40px; width: var(--size); height: var(--size); border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--primary) calc(var(--relevance, 0) * 1%), #E5E7EB 0); font-size: 0.75rem; font-weight: 600; position: relative; flex-shrink: 0; }
+.source-score-circle::before { content: ''; position: absolute; background: #F9FAFB; inset: 3px; border-radius: 50%; }
+.source-score-circle span { position: relative; }
+
+/* YENİ EĞİTİM KARTLARI STİLLERİ */
+.education-cards-container { display: flex; flex-direction: column; gap: 1rem; }
+.education-card-item {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background-color: #F0F4FF; /* Açık Mavi Arka Plan */
+    border-left: 5px solid var(--primary); /* Ana renk ile kalın sol çizgi */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.education-card-item h4 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+}
+.education-card-item p {
+    font-size: 0.9rem;
+    color: #374151;
+    line-height: 1.5;
+}
+
+/* LOADER */
+.loader-container { text-align: center; color: var(--muted); padding: 4rem 0; }
+.loader { margin: 0 auto 1rem; border: 4px solid #E5E7EB; border-top: 4px solid var(--primary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* RESPONSIVE */
+@media (min-width: 768px) { .details-grid { grid-template-columns: 1fr 1fr; } }
